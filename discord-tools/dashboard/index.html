@@ -313,12 +313,16 @@ function generateDiscordTimestamps(ts) {
             preview: `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 ${JP_WEEK[date.getDay()]} ${pad(date.getHours())}:${pad(date.getMinutes())}`
         },
         {
+            tag: `<t:${secondsInt}:S>`,
+            preview: `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} (${'日月火水木金土'[date.getDay()]}) ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+        },
+        {
             tag: `<t:${secondsInt}:R>`,
             preview: formatRelativeSimple(secondsInt),
             isRelative: true
         },
     ];
-    
+
     entries.forEach(e => {
         const el = document.createElement('div');
         el.className = 'discord-box group'; // 'group' for possible hover states

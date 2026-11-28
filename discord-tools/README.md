@@ -2,6 +2,6 @@
 
 discord-tools
 
-## Source / 元リポジトリ
+[discord-tools.hamusata.f5.si](https://discord-tools.hamusata.f5.si/)
 
-[Original repository / 元リポジトリ](https://github.com/hamuzon/discord-tools/)
+[hamuzon.github.io/discord-tools](https://hamuzon.github.io/discord-tools/)
