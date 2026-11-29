@@ -184,12 +184,9 @@ h1 {
             <div class="text-2xl font-bold flex items-center justify-center sm:mt-8 text-violet-400">&#8644;</div>
             <div class="flex-1 w-full sm:w-auto">
                 <label class="mb-1 block text-gray-100">日付と時刻</label>
-                <div class="hidden sm:block">
-                    <input type="datetime-local" id="dateInput" class="input-field" step="1">
-                </div>
-                <div class="sm:hidden flex gap-0">
-                    <input type="date" id="dateInputM" class="input-field" style="border-top-right-radius:0;border-bottom-right-radius:0;">
-                    <input type="time" id="timeInputM" class="input-field" step="1" style="border-top-left-radius:0;border-bottom-left-radius:0;border-left:0;">
+                <div class="flex gap-0">
+                    <input type="date" id="dateInput" class="input-field" style="border-top-right-radius:0;border-bottom-right-radius:0;">
+                    <input type="time" id="timeInput" class="input-field" step="1" style="border-top-left-radius:0;border-bottom-left-radius:0;border-left:0;">
                 </div>
             </div>
         </div>
@@ -210,8 +207,7 @@ h1 {
 <script>
 const tsInput = document.getElementById('tsInput');
 const dateInput = document.getElementById('dateInput');
-const dateInputM = document.getElementById('dateInputM');
-const timeInputM = document.getElementById('timeInputM');
+const timeInput = document.getElementById('timeInput');
 const discordFormats = document.getElementById('discordFormats');
 const relativeOutput = document.getElementById('relativeOutput');
 const currentTimeCard = document.getElementById('currentTimeCard');
@@ -383,49 +379,19 @@ tsInput.addEventListener('input', () => {
     const parsed = parseTimestampInput(tsInput.value);
     if (parsed === null || isNaN(parsed)) {
         dateInput.value = '';
-        dateInputM.value = '';
-        timeInputM.value = '';
+        timeInput.value = '';
         updateOutputs(null);
         return;
     }
     const d = new Date(parsed * 1000);
-    dateInput.value = toLocalDatetimeInput(d);
-    dateInputM.value = toLocalDateInput(d);
-    timeInputM.value = toLocalTimeInput(d);
+    dateInput.value = toLocalDateInput(d);
+    timeInput.value = toLocalTimeInput(d);
     updateOutputs(parsed);
 });
 
-function handleDesktopDateChange() {
-    const val = dateInput.value;
-    if (!val) {
-        tsInput.value = '';
-        updateOutputs(null);
-        return;
-    }
-    const [d, t] = val.split('T');
-    if (!d || !t) {
-        tsInput.value = '';
-        updateOutputs(null);
-        return;
-    }
-    const [y, m, day] = d.split('-').map(Number);
-    const parts = t.split(':');
-    const [h, min] = parts.map(Number);
-    const sec = parts.length >= 3 ? (Number(parts[2]) || 0) : 0;
-    const date = new Date(y, m - 1, day, h || 0, min || 0, sec);
-    if (isNaN(date.getTime())) {
-        tsInput.value = '';
-        updateOutputs(null);
-        return;
-    }
-    const ts = date.getTime() / 1000;
-    tsInput.value = (ts % 1 === 0) ? ts.toFixed(0) : ts.toFixed(3);
-    updateOutputs(ts);
-}
-
-function handleMobileDateChange() {
-    const dval = dateInputM.value;
-    const tval = timeInputM.value;
+function handleDateChange() {
+    const dval = dateInput.value;
+    const tval = timeInput.value;
     if (!dval) {
         tsInput.value = '';
         updateOutputs(null);
@@ -447,17 +413,15 @@ function handleMobileDateChange() {
     updateOutputs(ts);
 }
 
-dateInput.addEventListener('input', handleDesktopDateChange);
-dateInputM.addEventListener('input', handleMobileDateChange);
-timeInputM.addEventListener('input', handleMobileDateChange);
+dateInput.addEventListener('input', handleDateChange);
+timeInput.addEventListener('input', handleDateChange);
 
 function setNow() {
     const now = new Date();
     const ts = now.getTime() / 1000;
     tsInput.value = ts.toFixed(0);
-    dateInput.value = toLocalDatetimeInput(now);
-    dateInputM.value = toLocalDateInput(now);
-    timeInputM.value = toLocalTimeInput(now);
+    dateInput.value = toLocalDateInput(now);
+    timeInput.value = toLocalTimeInput(now);
     updateOutputs(ts);
 }
 
