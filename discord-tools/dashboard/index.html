@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta name="description" content="Discord用のタイムスタンプを作成できるジェネレーターです。記述形式を簡単に検索・生成できます。">
-  <link rel="canonical" href="https://hamuzon-jp.f5.si/discord-tools/dashboard/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Discord Timestamp Generator</title>
@@ -290,7 +288,7 @@ function generateDiscordTimestamps(ts) {
     const entries = [
         {
             tag: `<t:${secondsInt}:d>`,
-            preview: `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())}`
+            preview: `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} (${'日月火水木金土'[date.getDay()]})`
         },
         {
             tag: `<t:${secondsInt}:D>`,
