@@ -282,7 +282,7 @@ function generateDiscordTimestamps(ts) {
         return;
     }
     
-    const date = new Date(Math.floor(ts) * 1000);
+    const date = new Date(Math.floor(ts) * 1000 + 9 * 3600 * 1000);
     const secondsInt = Math.floor(ts);
     const JP_WEEK = ['日曜日', '月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日'];
     const pad = (n) => String(n).padStart(2, '0');
@@ -290,31 +290,31 @@ function generateDiscordTimestamps(ts) {
     const entries = [
         {
             tag: `<t:${secondsInt}:d>`,
-            preview: `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} (${'日月火水木金土'[date.getDay()]})`
+            preview: `${date.getUTCFullYear()}/${pad(date.getUTCMonth() + 1)}/${pad(date.getUTCDate())} (${'日月火水木金土'[date.getUTCDay()]})`
         },
         {
             tag: `<t:${secondsInt}:D>`,
-            preview: `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`
+            preview: `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月${date.getUTCDate()}日`
         },
         {
             tag: `<t:${secondsInt}:t>`,
-            preview: `${pad(date.getHours())}:${pad(date.getMinutes())}`
+            preview: `${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}`
         },
         {
             tag: `<t:${secondsInt}:T>`,
-            preview: `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+            preview: `${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}:${pad(date.getUTCSeconds())}`
         },
         {
             tag: `<t:${secondsInt}:f>`,
-            preview: `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 ${pad(date.getHours())}:${pad(date.getMinutes())}`
+            preview: `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月${date.getUTCDate()}日 ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}`
         },
         {
             tag: `<t:${secondsInt}:F>`,
-            preview: `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日 ${JP_WEEK[date.getDay()]} ${pad(date.getHours())}:${pad(date.getMinutes())}`
+            preview: `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月${date.getUTCDate()}日 ${JP_WEEK[date.getUTCDay()]} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}`
         },
         {
             tag: `<t:${secondsInt}:S>`,
-            preview: `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())} (${'日月火水木金土'[date.getDay()]}) ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+            preview: `${date.getUTCFullYear()}/${pad(date.getUTCMonth() + 1)}/${pad(date.getUTCDate())} (${'日月火水木金土'[date.getUTCDay()]}) ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}:${pad(date.getUTCSeconds())}`
         },
         {
             tag: `<t:${secondsInt}:R>`,
