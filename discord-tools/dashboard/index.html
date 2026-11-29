@@ -183,8 +183,14 @@ h1 {
             </div>
             <div class="text-2xl font-bold flex items-center justify-center sm:mt-8 text-violet-400">&#8644;</div>
             <div class="flex-1 w-full sm:w-auto">
-                <label for="dateInput" class="mb-1 block text-gray-100">日付と時刻</label>
-                <input type="datetime-local" id="dateInput" class="input-field" step="1">
+                <label class="mb-1 block text-gray-100">日付と時刻</label>
+                <div class="hidden sm:block">
+                    <input type="datetime-local" id="dateInput" class="input-field" step="1">
+                </div>
+                <div class="sm:hidden flex gap-0">
+                    <input type="date" id="dateInputM" class="input-field" style="border-top-right-radius:0;border-bottom-right-radius:0;">
+                    <input type="time" id="timeInputM" class="input-field" step="1" style="border-top-left-radius:0;border-bottom-left-radius:0;border-left:0;">
+                </div>
             </div>
         </div>
 
@@ -204,6 +210,8 @@ h1 {
 <script>
 const tsInput = document.getElementById('tsInput');
 const dateInput = document.getElementById('dateInput');
+const dateInputM = document.getElementById('dateInputM');
+const timeInputM = document.getElementById('timeInputM');
 const discordFormats = document.getElementById('discordFormats');
 const relativeOutput = document.getElementById('relativeOutput');
 const currentTimeCard = document.getElementById('currentTimeCard');
@@ -232,6 +240,14 @@ function parseTimestampInput(val) {
 function toLocalDatetimeInput(date) {
     const pad = (n) => String(n).padStart(2, '0');
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+}
+function toLocalDateInput(date) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+function toLocalTimeInput(date) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 }
 
 function updateOutputs(ts) {
@@ -367,14 +383,19 @@ tsInput.addEventListener('input', () => {
     const parsed = parseTimestampInput(tsInput.value);
     if (parsed === null || isNaN(parsed)) {
         dateInput.value = '';
+        dateInputM.value = '';
+        timeInputM.value = '';
         updateOutputs(null);
         return;
     }
-    dateInput.value = toLocalDatetimeInput(new Date(parsed * 1000));
+    const d = new Date(parsed * 1000);
+    dateInput.value = toLocalDatetimeInput(d);
+    dateInputM.value = toLocalDateInput(d);
+    timeInputM.value = toLocalTimeInput(d);
     updateOutputs(parsed);
 });
 
-dateInput.addEventListener('input', () => {
+function handleDesktopDateChange() {
     const val = dateInput.value;
     if (!val) {
         tsInput.value = '';
@@ -388,8 +409,10 @@ dateInput.addEventListener('input', () => {
         return;
     }
     const [y, m, day] = d.split('-').map(Number);
-    const [h, min, s] = t.split(':').map(Number);
-    const date = new Date(y, m - 1, day, h || 0, min || 0, s || 0);
+    const parts = t.split(':');
+    const [h, min] = parts.map(Number);
+    const sec = parts.length >= 3 ? (Number(parts[2]) || 0) : 0;
+    const date = new Date(y, m - 1, day, h || 0, min || 0, sec);
     if (isNaN(date.getTime())) {
         tsInput.value = '';
         updateOutputs(null);
@@ -398,13 +421,43 @@ dateInput.addEventListener('input', () => {
     const ts = date.getTime() / 1000;
     tsInput.value = (ts % 1 === 0) ? ts.toFixed(0) : ts.toFixed(3);
     updateOutputs(ts);
-});
+}
+
+function handleMobileDateChange() {
+    const dval = dateInputM.value;
+    const tval = timeInputM.value;
+    if (!dval) {
+        tsInput.value = '';
+        updateOutputs(null);
+        return;
+    }
+    const [y, m, day] = dval.split('-').map(Number);
+    const tparts = (tval || '00:00:00').split(':');
+    const h = Number(tparts[0]) || 0;
+    const min = Number(tparts[1]) || 0;
+    const sec = tparts.length >= 3 ? (Number(tparts[2]) || 0) : 0;
+    const date = new Date(y, m - 1, day, h, min, sec);
+    if (isNaN(date.getTime())) {
+        tsInput.value = '';
+        updateOutputs(null);
+        return;
+    }
+    const ts = date.getTime() / 1000;
+    tsInput.value = (ts % 1 === 0) ? ts.toFixed(0) : ts.toFixed(3);
+    updateOutputs(ts);
+}
+
+dateInput.addEventListener('input', handleDesktopDateChange);
+dateInputM.addEventListener('input', handleMobileDateChange);
+timeInputM.addEventListener('input', handleMobileDateChange);
 
 function setNow() {
     const now = new Date();
     const ts = now.getTime() / 1000;
     tsInput.value = ts.toFixed(0);
     dateInput.value = toLocalDatetimeInput(now);
+    dateInputM.value = toLocalDateInput(now);
+    timeInputM.value = toLocalTimeInput(now);
     updateOutputs(ts);
 }
 
