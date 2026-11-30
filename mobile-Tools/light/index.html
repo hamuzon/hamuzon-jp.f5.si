@@ -22,53 +22,64 @@
 
   <meta name="theme-color" content="#000000">
 
-　<script>
-  　(() => {
-    　const mobileHost = "m.hamuzon-jp.f5.si";
-    　const currentHost = location.hostname;
+  <script>
+    (() => {
+      const mobileHost = "m.hamuzon-jp.f5.si";
+      const currentHost = location.hostname.toLowerCase();
 
-    　if (currentHost === mobileHost) return;
+      if (currentHost === mobileHost) return;
 
-    　const userAgent = navigator.userAgent || navigator.vendor || "";
+      const userAgent = navigator.userAgent || navigator.vendor || "";
 
-    　const isMobile =
-      /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Windows Phone|Opera Mini|Opera Mobi|Mobile|Tablet|Kindle|Silk|PlayBook|BB10|Bada|Tizen|Symbian|MeeGo|Maemo|Palm|Fennec|Minimo|NetFront|Blazer|Dolfin|Dolphin|Skyfire|Zune|UC Browser|UCWEB|Nokia|Samsung|LG-|SonyEricsson|Motorola|Huawei|Xiaomi|Redmi|POCO|OPPO|OnePlus|Vivo|HTC|Lenovo|Pixel|AvantGo|Midp|MMP|J2ME|WAP|UP\.Browser|UP\.Link|Teleca|SEMC|SIE-|Sagem|Vodafone|KDDI|DoCoMo|SoftBank|J-PHONE|MOT-|NEC-|Pantech|Sharp|Kyocera|FOMA|i-mode|mobile.+firefox|Firefox.+Mobile|Puffin.*[APIT]|(?:hpw|web)OS|(?:android|bb\d+|meego).+mobile|ip(?:hone|od|ad)|(?:opera m(?:ob|in)i)|(?:windows ce|windows mobile)|(?:phone|smartphone|mobile safari)/i.test(userAgent);
+      const mobilePattern =
+        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Windows Phone|Opera Mini|Opera Mobi|Mobile|Tablet|Kindle|Silk|PlayBook|BB10|Bada|Tizen|Symbian|MeeGo|Maemo|Palm|Fennec|Minimo|NetFront|Blazer|Dolfin|Dolphin|Skyfire|Zune|UC Browser|UCWEB|Nokia|Samsung|LG-|SonyEricsson|Motorola|Huawei|Xiaomi|Redmi|POCO|OPPO|OnePlus|Vivo|HTC|Lenovo|Pixel|AvantGo|Midp|MMP|J2ME|WAP|UP\.Browser|UP\.Link|Teleca|SEMC|SIE-|Sagem|Vodafone|KDDI|DoCoMo|SoftBank|J-PHONE|MOT-|NEC-|Pantech|Sharp|Kyocera|FOMA|i-mode|mobile.+firefox|Firefox.+Mobile|Puffin|hpwOS|webOS|Windows CE|Windows Mobile|Smartphone|Mobile Safari/i;
 
-    　const isIPad =
-      　/Macintosh/i.test(userAgent) &&
-      　navigator.maxTouchPoints > 1;
+      const isIPad =
+        /Macintosh/i.test(userAgent) &&
+        navigator.maxTouchPoints > 1;
 
-    　if (!isMobile && !isIPad) return;
+      const isMobile = mobilePattern.test(userAgent) || isIPad;
 
-    　location.replace(
-      　"https://" +
-      　mobileHost +
-      　location.pathname +
-      　location.search +
-      　location.hash
-    　);
-  　})();
-　</script>
+      if (!isMobile) return;
+
+      location.replace(
+        "https://" +
+        mobileHost +
+        location.pathname +
+        location.search +
+        location.hash
+      );
+    })();
+  </script>
 
   <style>
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html,
     body {
-      margin: 0;
       width: 100%;
       height: 100%;
+      margin: 0;
       overflow: hidden;
       background: #000;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     button,
     input {
       font: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
     }
 
     #light {
@@ -92,7 +103,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 14px;
       padding:
         max(20px, env(safe-area-inset-top))
         20px
@@ -108,41 +119,52 @@
 
     .title {
       font-size: 24px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 1px;
+      color: #fff;
+      text-shadow: 0 2px 8px #000;
     }
 
     .subtitle {
+      margin-top: -10px;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.6);
-      margin-top: -14px;
+      color: #ddd;
+      text-shadow: 0 1px 5px #000;
     }
 
-    .section {
+    .section,
+    .buttons {
       width: 100%;
       max-width: 360px;
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
 
     .section-title {
-      font-size: 13px;
-      font-weight: 600;
       margin-bottom: 10px;
-      color: rgba(255, 255, 255, 0.8);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .colors {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .color {
       width: 100%;
-      height: 54px;
+      height: 48px;
       border: 3px solid transparent;
-      border-radius: 14px;
+      border-radius: 12px;
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     .color:active {
@@ -154,37 +176,37 @@
       box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
     }
 
-    .color.white {
-      background: #ffffff;
+    .white {
+      background: #fff;
     }
 
-    .color.warm {
+    .warm {
       background: #ffcc88;
     }
 
-    .color.red {
+    .red {
       background: #ff0000;
     }
 
-    .color.green {
+    .green {
       background: #00cc66;
     }
 
-    .color.dark-green {
+    .dark-green {
       background: #00793d;
     }
 
-    .color.blue {
+    .blue {
       background: #0055ff;
     }
 
     .custom-color {
       width: 100%;
-      height: 54px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 14px;
-      background: transparent;
-      padding: 5px;
+      height: 48px;
+      padding: 4px;
+      background: #222;
+      border: 1px solid #555;
+      border-radius: 12px;
       cursor: pointer;
     }
 
@@ -194,12 +216,12 @@
 
     .custom-color::-webkit-color-swatch {
       border: none;
-      border-radius: 9px;
+      border-radius: 8px;
     }
 
     .custom-color::-moz-color-swatch {
       border: none;
-      border-radius: 9px;
+      border-radius: 8px;
     }
 
     .color-code {
@@ -207,10 +229,10 @@
       width: fit-content;
       margin: 12px auto 0;
       padding: 9px 16px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.08);
+      background: #222;
       color: #fff;
+      border: 1px solid #aaa;
+      border-radius: 10px;
       font-size: 14px;
       font-family: monospace;
       letter-spacing: 1px;
@@ -218,7 +240,7 @@
     }
 
     .color-code:active {
-      background: rgba(255, 255, 255, 0.2);
+      background: #444;
     }
 
     .color-code[hidden] {
@@ -232,14 +254,21 @@
       margin-bottom: 8px;
     }
 
+    .brightness-header .section-title {
+      margin: 0;
+    }
+
     .brightness-value {
+      color: #fff;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     input[type="range"] {
+      display: block;
       width: 100%;
-      height: 32px;
+      height: 30px;
+      margin: 0;
       accent-color: #fff;
       cursor: pointer;
     }
@@ -248,20 +277,18 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      width: 100%;
-      max-width: 360px;
     }
 
     .button {
       width: 100%;
-      min-height: 50px;
+      min-height: 48px;
       padding: 12px;
-      border: none;
-      border-radius: 14px;
+      border: 1px solid transparent;
+      border-radius: 12px;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s, opacity 0.1s;
+      transition: transform 0.1s ease, background 0.1s ease;
     }
 
     .button:active {
@@ -270,26 +297,30 @@
 
     .on-button {
       background: #fff;
-      color: #000;
+      color: #111;
+      border-color: #fff;
     }
 
     .off-button {
       background: #333;
       color: #fff;
-      border: 1px solid #555;
+      border-color: #666;
     }
 
     .secondary-button {
-      background: rgba(255, 255, 255, 0.1);
+      background: #222;
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-color: #555;
     }
 
     .hint {
-      font-size: 11px;
-      text-align: center;
-      color: rgba(255, 255, 255, 0.5);
       max-width: 360px;
+      padding: 0 8px;
+      color: #fff;
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: center;
+      text-shadow: 0 1px 5px #000;
     }
 
     #mobileOnly {
@@ -297,12 +328,12 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: #111;
-      color: #fff;
       align-items: center;
       justify-content: center;
-      text-align: center;
       padding: 30px;
+      background: #111;
+      color: #fff;
+      text-align: center;
     }
 
     #mobileOnly h1 {
@@ -323,6 +354,44 @@
 
       #mobileOnly {
         display: flex;
+      }
+    }
+
+    @media (max-height: 700px) {
+      #ui {
+        gap: 9px;
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: max(10px, env(safe-area-inset-bottom));
+      }
+
+      .title {
+        font-size: 20px;
+      }
+
+      .subtitle {
+        margin-top: -8px;
+      }
+
+      .section,
+      .buttons {
+        padding: 10px;
+      }
+
+      .color {
+        height: 40px;
+      }
+
+      .custom-color {
+        height: 40px;
+      }
+
+      .button {
+        min-height: 42px;
+        padding: 9px;
+      }
+
+      .hint {
+        font-size: 10px;
       }
     }
   </style>
@@ -366,7 +435,7 @@
 
     <div class="section">
       <div class="brightness-header">
-        <div class="section-title" style="margin:0">Brightness</div>
+        <div class="section-title">Brightness</div>
         <div class="brightness-value" id="brightnessValue">100%</div>
       </div>
 
@@ -381,7 +450,6 @@
     </div>
 
     <div class="buttons">
-
       <button id="offBtn" class="button off-button" type="button">
         ライト ON
       </button>
@@ -393,7 +461,6 @@
       <button id="hideBtn" class="button secondary-button" type="button">
         UIを非表示
       </button>
-
     </div>
 
     <div class="hint">
@@ -468,6 +535,7 @@
 
     function turnOn() {
       isOn = true;
+
       offBtn.textContent = "ライト OFF";
       offBtn.className = "button on-button";
 
@@ -476,6 +544,7 @@
 
     function turnOff() {
       isOn = false;
+
       offBtn.textContent = "ライト ON";
       offBtn.className = "button off-button";
 
