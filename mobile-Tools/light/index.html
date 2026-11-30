@@ -1,60 +1,55 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
   <title>Screen Light | Hamuzon</title>
-  <meta name="description" content="スマートフォンの画面全体をライトとして使用できるシンプルなScreen Light。カラー変更や明るさ調整にも対応。">
-  <meta name="author" content="Hamuzon">
-  <meta name="robots" content="index, follow">
-  <meta name="googlebot" content="index, follow">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="color-scheme" content="dark">
-  <link rel="canonical" href="https://m.hamuzon-jp.f5.si/">
+  <meta name="description" content="スマートフォンの画面全体をライトとして使用できるシンプルなScreen Light。カラー変更や明るさ調整に対応。">
+
+  <link rel="canonical" href="https://m.hamuzon-jp.f5.si/mobile-Tools/light/">
   <link rel="icon" href="/favicon.ico">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Screen Light | Hamuzon">
-  <meta property="og:description" content="スマートフォンの画面全体をライトとして使用できるシンプルなScreen Light。">
-  <meta property="og:url" content="https://m.hamuzon-jp.f5.si/">
+  <meta property="og:description" content="スマートフォンの画面をライトとして使用できるシンプルなScreen Light。">
+  <meta property="og:url" content="https://m.hamuzon-jp.f5.si/mobile-Tools/light/">
   <meta property="og:site_name" content="Hamuzon">
+
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Screen Light | Hamuzon">
-  <meta name="twitter:description" content="スマートフォンの画面全体をライトとして使用できるシンプルなScreen Light。">
+  <meta name="twitter:description" content="スマートフォンの画面をライトとして使用できるシンプルなScreen Light。">
+
+  <meta name="theme-color" content="#000000">
 
   <style>
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
     }
 
     html,
     body {
+      margin: 0;
       width: 100%;
       height: 100%;
-      margin: 0;
       overflow: hidden;
       background: #000;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      user-select: none;
-      -webkit-user-select: none;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
     }
 
-    body {
-      position: fixed;
-      inset: 0;
-      overscroll-behavior: none;
+    button,
+    input {
+      font: inherit;
     }
 
     #light {
       position: fixed;
       inset: 0;
       width: 100%;
-      height: 100dvh;
+      height: 100%;
       background: #000;
-      z-index: 1;
-      transition: background-color 0.12s ease;
+      transition: background-color 0.1s ease;
     }
 
     #light.off {
@@ -67,8 +62,13 @@
       z-index: 10;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        20px
+        max(20px, env(safe-area-inset-bottom));
       color: #fff;
       transition: opacity 0.25s ease;
     }
@@ -78,184 +78,190 @@
       pointer-events: none;
     }
 
-    .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
     .title {
-      font-size: 17px;
+      font-size: 24px;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      text-shadow: 0 1px 8px #0008;
+      letter-spacing: 1px;
     }
 
-    .top-buttons {
-      display: flex;
-      gap: 8px;
-    }
-
-    button {
-      border: 0;
-      cursor: pointer;
-      color: #fff;
-      background: #222222bb;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 12px 16px;
-    }
-
-    button:active {
-      transform: scale(0.96);
-    }
-
-    .panel {
-      width: 100%;
-      max-width: 460px;
-      margin: 0 auto;
-      padding: 20px;
-      border-radius: 24px;
-      background: #161616cc;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 8px 40px #0002;
+    .subtitle {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: -14px;
     }
 
     .section {
-      margin-bottom: 20px;
+      width: 100%;
+      max-width: 360px;
     }
 
-    .section:last-child {
-      margin-bottom: 0;
-    }
-
-    .label {
-      font-size: 12px;
+    .section-title {
+      font-size: 13px;
       font-weight: 600;
-      color: #aaa;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      color: rgba(255, 255, 255, 0.8);
     }
 
     .colors {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
 
     .color {
       width: 100%;
-      aspect-ratio: 1;
-      padding: 0;
+      height: 54px;
       border: 3px solid transparent;
-      border-radius: 50%;
-      box-shadow: 0 2px 12px #0003;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .color:active {
+      transform: scale(0.95);
     }
 
     .color.active {
       border-color: #fff;
-      box-shadow: 0 0 0 2px #ffffff55;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
     }
 
-    .white {
-      background: #fff;
+    .color.white {
+      background: #ffffff;
     }
 
-    .warm {
+    .color.warm {
       background: #ffcc88;
     }
 
-    .red {
+    .color.red {
       background: #ff0000;
     }
 
-    .blue {
+    .color.green {
+      background: #00cc66;
+    }
+
+    .color.dark-green {
+      background: #00793d;
+    }
+
+    .color.blue {
       background: #0055ff;
     }
 
-    .green {
-      background: #00cc66;
+    .custom-color {
+      width: 100%;
+      height: 54px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 14px;
+      background: transparent;
+      padding: 5px;
+      cursor: pointer;
+    }
+
+    .custom-color::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    .custom-color::-webkit-color-swatch {
+      border: none;
+      border-radius: 9px;
+    }
+
+    .custom-color::-moz-color-swatch {
+      border: none;
+      border-radius: 9px;
+    }
+
+    .color-code {
+      display: block;
+      width: fit-content;
+      margin: 12px auto 0;
+      padding: 9px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 14px;
+      font-family: monospace;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    .color-code:active {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .color-code[hidden] {
+      display: none !important;
     }
 
     .brightness-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
 
-    #brightnessValue {
+    .brightness-value {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     input[type="range"] {
       width: 100%;
-      height: 6px;
-      margin: 8px 0;
+      height: 32px;
       accent-color: #fff;
       cursor: pointer;
     }
 
-    .custom-row {
+    .buttons {
       display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    #customColor {
-      width: 48px;
-      height: 42px;
-      padding: 0;
-      border: 2px solid #444;
-      border-radius: 12px;
-      overflow: hidden;
-      background: none;
-      cursor: pointer;
-    }
-
-    #customColor::-webkit-color-swatch-wrapper {
-      padding: 0;
-    }
-
-    #customColor::-webkit-color-swatch {
-      border: none;
-      border-radius: 9px;
-    }
-
-    #customColor::-moz-color-swatch {
-      border: none;
-      border-radius: 9px;
-    }
-
-    .custom-text {
-      flex: 1;
-      font-size: 13px;
-      color: #aaa;
-    }
-
-    .bottom-buttons {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      flex-direction: column;
       gap: 10px;
+      width: 100%;
+      max-width: 360px;
     }
 
-    .bottom-buttons button {
-      padding: 15px;
-      border-radius: 16px;
+    .button {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.1s;
+    }
+
+    .button:active {
+      transform: scale(0.97);
+    }
+
+    .on-button {
+      background: #fff;
+      color: #000;
     }
 
     .off-button {
-      background: #fff;
-      color: #111;
+      background: #333;
+      color: #fff;
+      border: 1px solid #555;
     }
 
-    .hide-button {
-      background: #333;
+    .secondary-button {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hint {
+      font-size: 11px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.5);
+      max-width: 360px;
     }
 
     #mobileOnly {
@@ -268,119 +274,213 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 24px;
+      padding: 30px;
     }
 
     #mobileOnly h1 {
-      font-size: 28px;
-      margin-bottom: 10px;
+      font-size: 24px;
     }
 
     #mobileOnly p {
       color: #aaa;
+      font-size: 14px;
+      line-height: 1.8;
     }
 
     @media (min-width: 768px) {
-      #mobileOnly {
-        display: flex;
-      }
-
       #light,
       #ui {
         display: none;
       }
-    }
 
-    @media (max-height: 650px) {
-      .panel {
-        padding: 14px;
-      }
-
-      .section {
-        margin-bottom: 14px;
-      }
-
-      .color {
-        max-width: 48px;
-        margin: auto;
-      }
-
-      button {
-        padding: 10px 12px;
+      #mobileOnly {
+        display: flex;
       }
     }
   </style>
 </head>
 
 <body>
+
   <div id="light" class="off"></div>
 
   <div id="ui">
-    <div class="top">
-      <div class="title">Screen Light</div>
-      <div class="top-buttons">
-        <button id="fullscreenBtn">全画面</button>
+
+    <div class="title">Screen Light</div>
+    <div class="subtitle">Simple Full Screen Light</div>
+
+    <!-- Color -->
+    <div class="section">
+      <div class="section-title">Color</div>
+
+      <div class="colors">
+        <button
+          class="color white active"
+          data-color="#FFFFFF"
+          aria-label="White"
+          title="White"
+        ></button>
+
+        <button
+          class="color warm"
+          data-color="#FFCC88"
+          aria-label="Warm"
+          title="Warm"
+        ></button>
+
+        <button
+          class="color red"
+          data-color="#FF0000"
+          aria-label="Red"
+          title="Red"
+        ></button>
+
+        <button
+          class="color green"
+          data-color="#00CC66"
+          aria-label="Green"
+          title="Green"
+        ></button>
+
+        <button
+          class="color dark-green"
+          data-color="#00793D"
+          aria-label="Dark Green"
+          title="Dark Green"
+        ></button>
+
+        <button
+          class="color blue"
+          data-color="#0055FF"
+          aria-label="Blue"
+          title="Blue"
+        ></button>
       </div>
+
+      <!-- Color code: ON + non-white only -->
+      <button
+        id="colorCode"
+        class="color-code"
+        type="button"
+        hidden
+        aria-label="カラーコードをコピー"
+      ></button>
     </div>
 
-    <div class="panel">
-      <div class="section">
-        <div class="label">カラー</div>
-        <div class="colors">
-          <button class="color white active" data-color="#ffffff" aria-label="White"></button>
-          <button class="color warm" data-color="#ffcc88" aria-label="Warm"></button>
-          <button class="color red" data-color="#ff0000" aria-label="Red"></button>
-          <button class="color blue" data-color="#0055ff" aria-label="Blue"></button>
-          <button class="color green" data-color="#00cc66" aria-label="Green"></button>
-        </div>
-      </div>
+    <!-- Custom color -->
+    <div class="section">
+      <div class="section-title">Custom Color</div>
 
-      <div class="section">
-        <div class="brightness-header">
-          <div class="label">明るさ</div>
-          <div id="brightnessValue">100%</div>
-        </div>
-        <input type="range" id="brightness" min="1" max="100" value="100">
-      </div>
-
-      <div class="section">
-        <div class="label">カスタムカラー</div>
-        <div class="custom-row">
-          <input type="color" id="customColor" value="#ffffff">
-          <div class="custom-text">好きな色を選択できます</div>
-        </div>
-      </div>
-
-      <div class="bottom-buttons">
-        <button class="off-button" id="offBtn">ライト ON</button>
-        <button class="hide-button" id="hideBtn">UIを隠す</button>
-      </div>
+      <input
+        type="color"
+        id="customColor"
+        class="custom-color"
+        value="#ffffff"
+        aria-label="Custom Color"
+      >
     </div>
+
+    <!-- Brightness -->
+    <div class="section">
+      <div class="brightness-header">
+        <div class="section-title" style="margin:0">Brightness</div>
+        <div class="brightness-value" id="brightnessValue">100%</div>
+      </div>
+
+      <input
+        type="range"
+        id="brightness"
+        min="1"
+        max="100"
+        value="100"
+        aria-label="Brightness"
+      >
+    </div>
+
+    <!-- Buttons -->
+    <div class="buttons">
+
+      <button
+        id="offBtn"
+        class="button off-button"
+        type="button"
+      >
+        ライト ON
+      </button>
+
+      <button
+        id="fullscreenBtn"
+        class="button secondary-button"
+        type="button"
+      >
+        全画面表示
+      </button>
+
+      <button
+        id="hideBtn"
+        class="button secondary-button"
+        type="button"
+      >
+        UIを非表示
+      </button>
+
+    </div>
+
+    <div class="hint">
+      画面をライトとして使用します。<br>
+      UI非表示中に画面をタップすると操作画面に戻ります。
+    </div>
+
   </div>
 
+  <!-- PC display -->
   <div id="mobileOnly">
     <div>
-      <h1>Mobile Only</h1>
-      <p>このページはスマートフォン専用です。</p>
+      <h1>Screen Light</h1>
+      <p>
+        このツールはスマートフォン向けです。<br>
+        スマートフォンでアクセスしてください。
+      </p>
     </div>
   </div>
 
   <script>
     const light = document.getElementById("light");
     const ui = document.getElementById("ui");
-    const brightness = document.getElementById("brightness");
-    const brightnessValue = document.getElementById("brightnessValue");
-    const customColor = document.getElementById("customColor");
-    const fullscreenBtn = document.getElementById("fullscreenBtn");
+
     const offBtn = document.getElementById("offBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
     const hideBtn = document.getElementById("hideBtn");
 
-    let currentColor = "#ffffff";
+    const brightness = document.getElementById("brightness");
+    const brightnessValue = document.getElementById("brightnessValue");
+
+    const customColor = document.getElementById("customColor");
+    const colorCode = document.getElementById("colorCode");
+
+    let currentColor = "#FFFFFF";
     let currentBrightness = 100;
     let isOn = false;
+    let uiHidden = false;
 
+    // Color code visibility
+    function updateColorCode() {
+      const normalizedColor = currentColor.toUpperCase();
+
+      if (!isOn || normalizedColor === "#FFFFFF") {
+        colorCode.hidden = true;
+        colorCode.textContent = "";
+        return;
+      }
+
+      colorCode.hidden = false;
+      colorCode.textContent = normalizedColor;
+    }
+
+    // Apply light
     function applyLight() {
       const hex = currentColor.replace("#", "");
+
       const r = parseInt(hex.substring(0, 2), 16);
       const g = parseInt(hex.substring(2, 4), 16);
       const b = parseInt(hex.substring(4, 6), 16);
@@ -391,50 +491,75 @@
       const adjustedG = Math.round(g * scale);
       const adjustedB = Math.round(b * scale);
 
-      light.style.backgroundColor = `rgb(${adjustedR}, ${adjustedG}, ${adjustedB})`;
+      light.style.backgroundColor =
+        `rgb(${adjustedR}, ${adjustedG}, ${adjustedB})`;
+
       light.classList.toggle("off", !isOn);
+
+      updateColorCode();
     }
 
+    // Turn on
     function turnOn() {
       isOn = true;
       offBtn.textContent = "ライト OFF";
+      offBtn.className = "button on-button";
+
       applyLight();
     }
 
+    // Turn off
     function turnOff() {
       isOn = false;
       offBtn.textContent = "ライト ON";
+      offBtn.className = "button off-button";
+
       applyLight();
     }
 
+    // Set color
     function setColor(color) {
-      currentColor = color;
+      currentColor = color.toUpperCase();
+
       turnOn();
 
       document.querySelectorAll(".color").forEach(button => {
-        button.classList.toggle("active", button.dataset.color === color);
+        button.classList.toggle(
+          "active",
+          button.dataset.color.toUpperCase() === currentColor
+        );
       });
+
+      customColor.value = currentColor;
     }
 
+    // Color presets
     document.querySelectorAll(".color").forEach(button => {
       button.addEventListener("click", () => {
         setColor(button.dataset.color);
       });
     });
 
-    brightness.addEventListener("input", () => {
-      currentBrightness = Number(brightness.value);
-      brightnessValue.textContent = `${currentBrightness}%`;
-      turnOn();
-    });
+    // Custom color
+    customColor.addEventListener("input", event => {
+      const color = event.target.value.toUpperCase();
 
-    customColor.addEventListener("input", () => {
-      setColor(customColor.value);
+      setColor(color);
+
       document.querySelectorAll(".color").forEach(button => {
         button.classList.remove("active");
       });
     });
 
+    // Brightness
+    brightness.addEventListener("input", event => {
+      currentBrightness = Number(event.target.value);
+      brightnessValue.textContent = `${currentBrightness}%`;
+
+      turnOn();
+    });
+
+    // ON / OFF
     offBtn.addEventListener("click", () => {
       if (isOn) {
         turnOff();
@@ -443,38 +568,89 @@
       }
     });
 
+    // Copy color code
+    colorCode.addEventListener("click", async () => {
+      if (!isOn || currentColor.toUpperCase() === "#FFFFFF") {
+        return;
+      }
+
+      const text = currentColor.toUpperCase();
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const textarea = document.createElement("textarea");
+
+          textarea.value = text;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+
+          document.body.appendChild(textarea);
+          textarea.select();
+
+          const copied = document.execCommand("copy");
+          textarea.remove();
+
+          if (!copied) {
+            throw new Error("Copy failed");
+          }
+        }
+
+        colorCode.textContent = "コピーしました";
+
+        setTimeout(() => {
+          updateColorCode();
+        }, 1000);
+
+      } catch (error) {
+        colorCode.textContent = "コピーできませんでした";
+
+        setTimeout(() => {
+          updateColorCode();
+        }, 1000);
+      }
+    });
+
+    // Fullscreen
     fullscreenBtn.addEventListener("click", async () => {
       try {
         if (!document.fullscreenElement) {
           await document.documentElement.requestFullscreen();
+          fullscreenBtn.textContent = "全画面解除";
         } else {
           await document.exitFullscreen();
+          fullscreenBtn.textContent = "全画面表示";
         }
       } catch (error) {
+        console.error("Fullscreen error:", error);
       }
     });
 
-    function showUI() {
-      ui.classList.remove("hidden");
-    }
-
-    function hideUI() {
-      ui.classList.add("hidden");
-    }
-
-    hideBtn.addEventListener("click", hideUI);
-
-    light.addEventListener("click", () => {
-      if (ui.classList.contains("hidden")) {
-        showUI();
-      }
-    });
-
+    // Fullscreen state
     document.addEventListener("fullscreenchange", () => {
-      fullscreenBtn.textContent = document.fullscreenElement ? "退出全画面" : "全画面";
+      fullscreenBtn.textContent = document.fullscreenElement
+        ? "全画面解除"
+        : "全画面表示";
     });
 
+    // Hide UI
+    hideBtn.addEventListener("click", () => {
+      uiHidden = true;
+      ui.classList.add("hidden");
+    });
+
+    // Show UI by tapping the screen
+    light.addEventListener("click", () => {
+      if (uiHidden) {
+        uiHidden = false;
+        ui.classList.remove("hidden");
+      }
+    });
+
+    // Initial state
     applyLight();
   </script>
+
 </body>
 </html>
