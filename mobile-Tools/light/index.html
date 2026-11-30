@@ -22,6 +22,29 @@
 
   <meta name="theme-color" content="#000000">
 
+  <script>
+    (() => {
+      const mobileHost = "m.hamuzon-jp.f5.si";
+      const currentHost = location.hostname;
+
+      if (currentHost === mobileHost) return;
+
+      const ua = navigator.userAgent;
+      const isMobile =
+        /iPhone|Android.*Mobile|Windows Phone|Mobile/i.test(ua);
+
+      if (!isMobile) return;
+
+      location.replace(
+        "https://" +
+        mobileHost +
+        location.pathname +
+        location.search +
+        location.hash
+      );
+    })();
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
@@ -309,65 +332,21 @@
     <div class="title">Screen Light</div>
     <div class="subtitle">Simple Full Screen Light</div>
 
-    <!-- Color -->
     <div class="section">
       <div class="section-title">Color</div>
 
       <div class="colors">
-        <button
-          class="color white active"
-          data-color="#FFFFFF"
-          aria-label="White"
-          title="White"
-        ></button>
-
-        <button
-          class="color warm"
-          data-color="#FFCC88"
-          aria-label="Warm"
-          title="Warm"
-        ></button>
-
-        <button
-          class="color red"
-          data-color="#FF0000"
-          aria-label="Red"
-          title="Red"
-        ></button>
-
-        <button
-          class="color green"
-          data-color="#00CC66"
-          aria-label="Green"
-          title="Green"
-        ></button>
-
-        <button
-          class="color dark-green"
-          data-color="#00793D"
-          aria-label="Dark Green"
-          title="Dark Green"
-        ></button>
-
-        <button
-          class="color blue"
-          data-color="#0055FF"
-          aria-label="Blue"
-          title="Blue"
-        ></button>
+        <button class="color white active" data-color="#FFFFFF" aria-label="White" title="White"></button>
+        <button class="color warm" data-color="#FFCC88" aria-label="Warm" title="Warm"></button>
+        <button class="color red" data-color="#FF0000" aria-label="Red" title="Red"></button>
+        <button class="color green" data-color="#00CC66" aria-label="Green" title="Green"></button>
+        <button class="color dark-green" data-color="#00793D" aria-label="Dark Green" title="Dark Green"></button>
+        <button class="color blue" data-color="#0055FF" aria-label="Blue" title="Blue"></button>
       </div>
 
-      <!-- Color code: ON + non-white only -->
-      <button
-        id="colorCode"
-        class="color-code"
-        type="button"
-        hidden
-        aria-label="カラーコードをコピー"
-      ></button>
+      <button id="colorCode" class="color-code" type="button" hidden aria-label="カラーコードをコピー"></button>
     </div>
 
-    <!-- Custom color -->
     <div class="section">
       <div class="section-title">Custom Color</div>
 
@@ -380,7 +359,6 @@
       >
     </div>
 
-    <!-- Brightness -->
     <div class="section">
       <div class="brightness-header">
         <div class="section-title" style="margin:0">Brightness</div>
@@ -397,30 +375,17 @@
       >
     </div>
 
-    <!-- Buttons -->
     <div class="buttons">
 
-      <button
-        id="offBtn"
-        class="button off-button"
-        type="button"
-      >
+      <button id="offBtn" class="button off-button" type="button">
         ライト ON
       </button>
 
-      <button
-        id="fullscreenBtn"
-        class="button secondary-button"
-        type="button"
-      >
+      <button id="fullscreenBtn" class="button secondary-button" type="button">
         全画面表示
       </button>
 
-      <button
-        id="hideBtn"
-        class="button secondary-button"
-        type="button"
-      >
+      <button id="hideBtn" class="button secondary-button" type="button">
         UIを非表示
       </button>
 
@@ -433,7 +398,6 @@
 
   </div>
 
-  <!-- PC display -->
   <div id="mobileOnly">
     <div>
       <h1>Screen Light</h1>
@@ -463,7 +427,6 @@
     let isOn = false;
     let uiHidden = false;
 
-    // Color code visibility
     function updateColorCode() {
       const normalizedColor = currentColor.toUpperCase();
 
@@ -477,7 +440,6 @@
       colorCode.textContent = normalizedColor;
     }
 
-    // Apply light
     function applyLight() {
       const hex = currentColor.replace("#", "");
 
@@ -499,7 +461,6 @@
       updateColorCode();
     }
 
-    // Turn on
     function turnOn() {
       isOn = true;
       offBtn.textContent = "ライト OFF";
@@ -508,7 +469,6 @@
       applyLight();
     }
 
-    // Turn off
     function turnOff() {
       isOn = false;
       offBtn.textContent = "ライト ON";
@@ -517,7 +477,6 @@
       applyLight();
     }
 
-    // Set color
     function setColor(color) {
       currentColor = color.toUpperCase();
 
@@ -533,14 +492,12 @@
       customColor.value = currentColor;
     }
 
-    // Color presets
     document.querySelectorAll(".color").forEach(button => {
       button.addEventListener("click", () => {
         setColor(button.dataset.color);
       });
     });
 
-    // Custom color
     customColor.addEventListener("input", event => {
       const color = event.target.value.toUpperCase();
 
@@ -551,7 +508,6 @@
       });
     });
 
-    // Brightness
     brightness.addEventListener("input", event => {
       currentBrightness = Number(event.target.value);
       brightnessValue.textContent = `${currentBrightness}%`;
@@ -559,7 +515,6 @@
       turnOn();
     });
 
-    // ON / OFF
     offBtn.addEventListener("click", () => {
       if (isOn) {
         turnOff();
@@ -568,7 +523,6 @@
       }
     });
 
-    // Copy color code
     colorCode.addEventListener("click", async () => {
       if (!isOn || currentColor.toUpperCase() === "#FFFFFF") {
         return;
@@ -612,7 +566,6 @@
       }
     });
 
-    // Fullscreen
     fullscreenBtn.addEventListener("click", async () => {
       try {
         if (!document.fullscreenElement) {
@@ -627,20 +580,17 @@
       }
     });
 
-    // Fullscreen state
     document.addEventListener("fullscreenchange", () => {
       fullscreenBtn.textContent = document.fullscreenElement
         ? "全画面解除"
         : "全画面表示";
     });
 
-    // Hide UI
     hideBtn.addEventListener("click", () => {
       uiHidden = true;
       ui.classList.add("hidden");
     });
 
-    // Show UI by tapping the screen
     light.addEventListener("click", () => {
       if (uiHidden) {
         uiHidden = false;
@@ -648,7 +598,6 @@
       }
     });
 
-    // Initial state
     applyLight();
   </script>
 
