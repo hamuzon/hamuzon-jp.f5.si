@@ -51,7 +51,6 @@
       position: fixed;
       inset: 0;
       width: 100%;
-      height: 100%;
       height: 100dvh;
       background: #000;
       z-index: 1;
@@ -353,7 +352,7 @@
       </div>
 
       <div class="bottom-buttons">
-        <button class="off-button" id="offBtn">ライト OFF</button>
+        <button class="off-button" id="offBtn">ライト ON</button>
         <button class="hide-button" id="hideBtn">UIを隠す</button>
       </div>
     </div>
@@ -398,11 +397,13 @@
 
     function turnOn() {
       isOn = true;
+      offBtn.textContent = "ライト OFF";
       applyLight();
     }
 
     function turnOff() {
       isOn = false;
+      offBtn.textContent = "ライト ON";
       applyLight();
     }
 
@@ -434,7 +435,13 @@
       });
     });
 
-    offBtn.addEventListener("click", turnOff);
+    offBtn.addEventListener("click", () => {
+      if (isOn) {
+        turnOff();
+      } else {
+        turnOn();
+      }
+    });
 
     fullscreenBtn.addEventListener("click", async () => {
       try {
