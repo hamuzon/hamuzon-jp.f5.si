@@ -2,9 +2,12 @@ export async function onRequest(context) {
   const url = new URL(context.request.url);
   const originalHostname = url.hostname;
 
+  let removedTrackingParams = false;
+
   for (const key of Array.from(url.searchParams.keys())) {
     if (key === "_gl" || key.startsWith("_ga")) {
       url.searchParams.delete(key);
+      removedTrackingParams = true;
     }
   }
 
@@ -32,12 +35,16 @@ export async function onRequest(context) {
     if (isMobile) {
       if (originalHostname === "www.m.hamuzon-jp.f5.si") {
         url.hostname = "m.hamuzon-jp.f5.si";
-        return Response.redirect(url.toString(), 308);
+        return Response.redirect(url.toString(), 302);
       }
     } else {
       url.hostname = "hamuzon-jp.f5.si";
-      return Response.redirect(url.toString(), 308);
+      return Response.redirect(url.toString(), 302);
     }
+  }
+
+  if (removedTrackingParams) {
+    return Response.redirect(url.toString(), 302);
   }
 
   return context.next();
