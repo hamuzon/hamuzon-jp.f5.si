@@ -35,16 +35,16 @@ export async function onRequest(context) {
     if (isMobile) {
       if (originalHostname === "www.m.hamuzon-jp.f5.si") {
         url.hostname = "m.hamuzon-jp.f5.si";
-        return Response.redirect(url.toString(), 302);
+        return Response.redirect(url.toString(), 307);
       }
     } else {
       url.hostname = "hamuzon-jp.f5.si";
-      return Response.redirect(url.toString(), 302);
+      return Response.redirect(url.toString(), 307);
     }
   }
 
   if (removedTrackingParams) {
-    return Response.redirect(url.toString(), 302);
+    return Response.redirect(url.toString(), 308);
   }
 
   return context.next();
