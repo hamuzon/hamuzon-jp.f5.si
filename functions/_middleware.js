@@ -21,6 +21,11 @@ export async function onRequest(context) {
     return Response.redirect(url.toString(), 308);
   }
 
+  if (url.pathname.startsWith("/mobile-Tools/")) {
+    url.pathname = url.pathname.replace(/^\/mobile-Tools\//, "/tools/");
+    return Response.redirect(url.toString(), 308);
+  }
+
   const userAgent = context.request.headers.get("User-Agent") || "";
 
   const isMobile =
