@@ -169,22 +169,55 @@
       paint-order: stroke fill;
     }
 
-    .title-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
+    .header-row {
       position: relative;
       width: 100%;
       max-width: 360px;
-      padding-right: 44px;
+      display: flex;
+      justify-content: center;
     }
 
-    .close-btn {
+    .title-frame {
+      width: auto;
+      padding: 10px 8px 8px;
+      border: 1px solid var(--text-color);
+      border-radius: 14px;
+      background: var(--card-bg);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .header-row .close-btn {
       position: absolute;
       right: 0;
       top: 50%;
       transform: translateY(-50%);
+    }
+
+    .title {
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+    }
+
+    .title-row .title {
+      grid-column: 2;
+    }
+
+    .title-row .close-btn {
+      grid-column: 3;
+      position: static;
+      transform: none;
+    }
+
+    .close-btn {
+      position: static;
+      flex-shrink: 0;
       width: 40px;
       height: 40px;
       border: 2px solid #111;
@@ -442,6 +475,19 @@
         right: 14px;
         bottom: 14px;
       }
+
+      .header-row {
+        max-width: 100%;
+      }
+
+      .title-frame {
+        padding: 8px 10px 6px;
+      }
+
+      .close-btn {
+        width: 36px;
+        height: 36px;
+      }
     }
 
     @media (max-height: 700px) {
@@ -490,15 +536,17 @@
 
   <div id="ui">
 
-    <div class="title-row">
-      <div class="title">Screen Light</div>
+    <div class="header-row">
+      <div class="title-frame">
+        <div class="title">Screen Light</div>
+        <div class="subtitle">Simple Full Screen Light</div>
+      </div>
       <button id="closeBtn" class="close-btn" type="button" aria-label="設定を閉じる">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-      <path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
-    </svg>
-  </button>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+        </svg>
+      </button>
     </div>
-    <div class="subtitle">Simple Full Screen Light</div>
 
     <div class="section">
       <div class="section-title">Color</div>
