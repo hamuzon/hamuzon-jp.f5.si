@@ -32,11 +32,14 @@ export async function onRequest(context) {
     /Macintosh/i.test(userAgent) &&
     /AppleWebKit/i.test(userAgent);
 
+  const isTablet =
+    /Tablet|iPad/i.test(userAgent) || isIPad;
+
   if (
     originalHostname === "www.m.hamuzon-jp.f5.si" ||
     originalHostname === "m.hamuzon-jp.f5.si"
   ) {
-    if (isMobile || isIPad) {
+    if (isMobile || isIPad || isTablet) {
       if (originalHostname === "www.m.hamuzon-jp.f5.si") {
         url.hostname = "m.hamuzon-jp.f5.si";
         return Response.redirect(url.toString(), 307);

@@ -158,3 +158,8 @@
 /th                          /?utm_source=threads&utm_medium=social                  302
 /meta                        /?utm_source=meta&utm_medium=social                     302
 /karotter                    /?utm_source=karotter&utm_medium=social                 302
+
+# ===== Screen Light =====
+/mobile-Tools/light          /tools/light                                           308
+/mobile-Tools/light/         /tools/light/                                          308
+/mobile-Tools/light/*        /tools/light/:splat                                    308

@@ -7,13 +7,13 @@
   <title>Screen Light | Hamuzon</title>
   <meta name="description" content="スマートフォンの画面全体をライトとして使用できるシンプルなScreen Light。カラー変更や明るさ調整に対応。">
 
-  <link rel="canonical" href="https://m.hamuzon-jp.f5.si/mobile-Tools/light/">
+  <link rel="canonical" href="https://hamuzon-jp.f5.si/tools/light/">
   <link rel="icon" href="/favicon.ico">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Screen Light | Hamuzon">
   <meta property="og:description" content="スマートフォンの画面をライトとして使用できるシンプルなScreen Light。">
-  <meta property="og:url" content="https://m.hamuzon-jp.f5.si/mobile-Tools/light/">
+  <meta property="og:url" content="https://hamuzon-jp.f5.si/tools/light/">
   <meta property="og:site_name" content="Hamuzon">
 
   <meta name="twitter:card" content="summary">
@@ -38,7 +38,10 @@
         /Macintosh/i.test(userAgent) &&
         navigator.maxTouchPoints > 1;
 
-      const isMobile = mobilePattern.test(userAgent) || isIPad;
+      const isTablet =
+        /Tablet|iPad/i.test(userAgent) || isIPad;
+
+      const isMobile = mobilePattern.test(userAgent) || isIPad || isTablet;
 
       if (!isMobile) return;
 
@@ -53,6 +56,14 @@
   </script>
 
   <style>
+    :root {
+      --accent: #111111;
+      --accent-text: #111111;
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --text-stroke: rgba(255, 255, 255, 0.7);
+      --text-color: #111111;
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -108,7 +119,7 @@
         max(20px, env(safe-area-inset-top))
         20px
         max(20px, env(safe-area-inset-bottom));
-      color: #fff;
+      color: var(--text-color);
       transition: opacity 0.25s ease;
     }
 
@@ -117,19 +128,90 @@
       pointer-events: none;
     }
 
+    #showBtn {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      background: rgba(20, 20, 20, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    #showBtn.visible {
+      display: flex;
+    }
+
+    #showBtn:active {
+      transform: scale(0.94);
+    }
+
     .title {
       font-size: 24px;
       font-weight: 800;
       letter-spacing: 1px;
-      color: #fff;
-      text-shadow: 0 2px 8px #000;
+      color: var(--text-color);
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+      -webkit-text-stroke: 0.6px var(--text-stroke);
+      paint-order: stroke fill;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      padding-right: 44px;
+    }
+
+    .close-btn {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: 2px solid #111;
+      border-radius: 50%;
+      background: #fff;
+      color: #111;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .close-btn svg {
+      display: block;
+    }
+
+    .close-btn:active {
+      transform: translateY(-50%) scale(0.94);
     }
 
     .subtitle {
       margin-top: -10px;
       font-size: 12px;
-      color: #ddd;
-      text-shadow: 0 1px 5px #000;
+      color: var(--text-color);
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
     }
 
     .section,
@@ -137,31 +219,37 @@
       width: 100%;
       max-width: 360px;
       padding: 14px;
-      background: rgba(0, 0, 0, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--card-bg);
+      border: 1px solid var(--text-color);
       border-radius: 18px;
       backdrop-filter: blur(14px);
+      overflow: hidden;
       -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
 
     .section-title {
       margin-bottom: 10px;
-      color: #fff;
+      color: var(--text-color);
       font-size: 13px;
       font-weight: 700;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
     }
 
     .colors {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
+      padding: 8px;
+      border: 1px solid var(--text-color);
+      border-radius: 12px;
+      background: var(--card-bg);
     }
 
     .color {
       width: 100%;
       height: 48px;
-      border: 3px solid transparent;
+      border: 3px solid var(--text-color);
       border-radius: 12px;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease;
@@ -172,8 +260,8 @@
     }
 
     .color.active {
-      border-color: #fff;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+      border-color: #111;
+      box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4);
     }
 
     .white {
@@ -259,9 +347,10 @@
     }
 
     .brightness-value {
-      color: #fff;
+      color: var(--text-color);
       font-size: 14px;
       font-weight: 700;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
     }
 
     input[type="range"] {
@@ -269,8 +358,12 @@
       width: 100%;
       height: 30px;
       margin: 0;
-      accent-color: #fff;
+      padding: 0 4px;
+      accent-color: #111;
       cursor: pointer;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.6);
     }
 
     .buttons {
@@ -298,62 +391,56 @@
     .on-button {
       background: #fff;
       color: #111;
-      border-color: #fff;
+      border-color: var(--text-color);
     }
 
     .off-button {
-      background: #333;
-      color: #fff;
-      border-color: #666;
+      background: rgba(128, 128, 128, 0.18);
+      color: var(--text-color);
+      border-color: var(--text-color);
     }
 
     .secondary-button {
-      background: #222;
-      color: #fff;
-      border-color: #555;
+      background: rgba(128, 128, 128, 0.18);
+      color: var(--text-color);
+      border-color: var(--text-color);
     }
 
     .hint {
       max-width: 360px;
-      padding: 0 8px;
-      color: #fff;
+      padding: 8px 12px;
+      color: var(--text-color);
       font-size: 11px;
       line-height: 1.7;
       text-align: center;
-      text-shadow: 0 1px 5px #000;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--text-color);
+      border-radius: 12px;
+      background: var(--card-bg);
     }
 
-    #mobileOnly {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 30px;
-      background: #111;
-      color: #fff;
-      text-align: center;
-    }
-
-    #mobileOnly h1 {
-      font-size: 24px;
-    }
-
-    #mobileOnly p {
-      color: #aaa;
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    @media (min-width: 768px) {
-      #light,
+    @media (max-width: 480px) {
       #ui {
-        display: none;
+        padding: 16px 14px;
+        gap: 10px;
       }
 
-      #mobileOnly {
-        display: flex;
+      .section,
+      .buttons {
+        max-width: 100%;
+        padding: 12px;
+      }
+
+      .title {
+        font-size: 20px;
+      }
+
+      #showBtn {
+        width: 46px;
+        height: 46px;
+        font-size: 20px;
+        right: 14px;
+        bottom: 14px;
       }
     }
 
@@ -403,7 +490,14 @@
 
   <div id="ui">
 
-    <div class="title">Screen Light</div>
+    <div class="title-row">
+      <div class="title">Screen Light</div>
+      <button id="closeBtn" class="close-btn" type="button" aria-label="設定を閉じる">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"></path>
+    </svg>
+  </button>
+    </div>
     <div class="subtitle">Simple Full Screen Light</div>
 
     <div class="section">
@@ -442,7 +536,7 @@
       <input
         type="range"
         id="brightness"
-        min="1"
+        min="0"
         max="100"
         value="100"
         aria-label="Brightness"
@@ -465,20 +559,13 @@
 
     <div class="hint">
       画面をライトとして使用します。<br>
-      UI非表示中に画面をタップすると操作画面に戻ります。
+      UI非表示中は右下の設定アイコンから操作画面を表示できます。<br>
+      設定アイコンは数秒で自動的に消えます。画面をタップすると再表示されます。
     </div>
 
   </div>
 
-  <div id="mobileOnly">
-    <div>
-      <h1>Screen Light</h1>
-      <p>
-        このツールはスマートフォン向けです。<br>
-        スマートフォンでアクセスしてください。
-      </p>
-    </div>
-  </div>
+  <button id="showBtn" type="button" aria-label="設定を表示">⚙</button>
 
   <script>
     const light = document.getElementById("light");
@@ -487,6 +574,25 @@
     const offBtn = document.getElementById("offBtn");
     const fullscreenBtn = document.getElementById("fullscreenBtn");
     const hideBtn = document.getElementById("hideBtn");
+    const showBtn = document.getElementById("showBtn");
+    const closeBtn = document.getElementById("closeBtn");
+
+    let iconTimer = null;
+
+    function showIcon() {
+      showBtn.classList.add("visible");
+      if (iconTimer) clearTimeout(iconTimer);
+      iconTimer = setTimeout(() => {
+        showBtn.classList.remove("visible");
+        iconTimer = null;
+      }, 3000);
+    }
+
+    function hideIcon() {
+      if (iconTimer) clearTimeout(iconTimer);
+      iconTimer = null;
+      showBtn.classList.remove("visible");
+    }
 
     const brightness = document.getElementById("brightness");
     const brightnessValue = document.getElementById("brightnessValue");
@@ -499,20 +605,93 @@
     let isOn = false;
     let uiHidden = false;
 
+    function getReadableAccent(hex) {
+      const c = hex.replace("#", "");
+      const r = parseInt(c.substring(0, 2), 16);
+      const g = parseInt(c.substring(2, 4), 16);
+      const b = parseInt(c.substring(4, 6), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+      if (luminance > 0.65) {
+        return `rgb(${Math.round(r * 0.35)}, ${Math.round(g * 0.35)}, ${Math.round(b * 0.35)})`;
+      }
+
+      return hex;
+    }
+
+    function getContrastColor(hex) {
+      const c = hex.replace("#", "");
+      const r = parseInt(c.substring(0, 2), 16);
+      const g = parseInt(c.substring(2, 4), 16);
+      const b = parseInt(c.substring(4, 6), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return luminance > 0.6 ? "#111111" : "#FFFFFF";
+    }
+
     function updateColorCode() {
       const normalizedColor = currentColor.toUpperCase();
 
-      if (!isOn || normalizedColor === "#FFFFFF") {
+      if (!isOn) {
         colorCode.hidden = true;
         colorCode.textContent = "";
+        colorCode.style.background = "";
+        colorCode.style.color = "";
+        colorCode.style.borderColor = "";
         return;
       }
 
       colorCode.hidden = false;
       colorCode.textContent = normalizedColor;
+      colorCode.style.background = normalizedColor;
+      colorCode.style.color = getContrastColor(normalizedColor);
+      colorCode.style.borderColor = getContrastColor(normalizedColor);
+    }
+
+    function updateURL() {
+      const url = new URL(location.href);
+
+      url.search = "";
+
+      if (isOn) {
+        if (currentColor.toUpperCase() !== "#FFFFFF") {
+          url.searchParams.set("Color", currentColor.toUpperCase());
+        }
+
+        url.searchParams.set("Light-Level", String(currentBrightness));
+
+        url.searchParams.set("light", "on");
+      }
+
+      history.replaceState(null, "", url.toString());
+    }
+
+    function updateTheme() {
+      const color = currentColor.toUpperCase();
+
+      const c = color.replace("#", "");
+      const r = parseInt(c.substring(0, 2), 16);
+      const g = parseInt(c.substring(2, 4), 16);
+      const b = parseInt(c.substring(4, 6), 16);
+
+      // きほん白: カラーコードと近い色味にせず、ごく薄いティントのみ
+      const tintR = Math.round(r * 0.06 + 255 * 0.94);
+      const tintG = Math.round(g * 0.06 + 255 * 0.94);
+      const tintB = Math.round(b * 0.06 + 255 * 0.94);
+
+      const textColor = "#111111";
+      const stroke = "rgba(255, 255, 255, 0.75)";
+
+      document.documentElement.style.setProperty("--accent", color);
+      document.documentElement.style.setProperty("--accent-text", textColor);
+      document.documentElement.style.setProperty("--card-bg", `rgba(${tintR}, ${tintG}, ${tintB}, 0.9)`);
+      document.documentElement.style.setProperty("--text-color", textColor);
+      document.documentElement.style.setProperty("--text-stroke", stroke);
+
     }
 
     function applyLight() {
+      updateTheme();
+
       const hex = currentColor.replace("#", "");
 
       const r = parseInt(hex.substring(0, 2), 16);
@@ -540,6 +719,7 @@
       offBtn.className = "button on-button";
 
       applyLight();
+      updateURL();
     }
 
     function turnOff() {
@@ -549,6 +729,7 @@
       offBtn.className = "button off-button";
 
       applyLight();
+      updateURL();
     }
 
     function setColor(color) {
@@ -598,7 +779,7 @@
     });
 
     colorCode.addEventListener("click", async () => {
-      if (!isOn || currentColor.toUpperCase() === "#FFFFFF") {
+      if (!isOn) {
         return;
       }
 
@@ -663,16 +844,84 @@
     hideBtn.addEventListener("click", () => {
       uiHidden = true;
       ui.classList.add("hidden");
+      showIcon();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      uiHidden = true;
+      ui.classList.add("hidden");
+      showIcon();
+    });
+
+    showBtn.addEventListener("click", () => {
+      uiHidden = false;
+      ui.classList.remove("hidden");
+      hideIcon();
     });
 
     light.addEventListener("click", () => {
       if (uiHidden) {
-        uiHidden = false;
-        ui.classList.remove("hidden");
+        showIcon();
       }
     });
 
+    // クエリパラメータから状態を復元（大文字・小文字を区別しない）
+    (function restoreFromURL() {
+      const params = new URLSearchParams(location.search);
+
+      function getParam(name) {
+        for (const [key, value] of params.entries()) {
+          if (key.toLowerCase() === name.toLowerCase()) {
+            return value;
+          }
+        }
+        return null;
+      }
+
+      const colorParam = getParam("Color");
+      const brightnessParam = getParam("Light-Level");
+      const lightParam = getParam("light");
+
+      if (colorParam) {
+        currentColor = colorParam.toUpperCase();
+      }
+
+      if (brightnessParam !== null && brightnessParam !== "") {
+        const parsed = Number(brightnessParam);
+        if (!Number.isNaN(parsed)) {
+          currentBrightness = parsed;
+          brightness.value = String(currentBrightness);
+          brightnessValue.textContent = `${currentBrightness}%`;
+        }
+      }
+
+      if (lightParam && lightParam.toLowerCase() === "on") {
+        isOn = true;
+      } else {
+        isOn = false;
+      }
+
+      document.querySelectorAll(".color").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.color.toUpperCase() === currentColor.toUpperCase()
+        );
+      });
+
+      customColor.value = currentColor;
+
+      if (isOn) {
+        offBtn.textContent = "ライト OFF";
+        offBtn.className = "button on-button";
+      } else {
+        offBtn.textContent = "ライト ON";
+        offBtn.className = "button off-button";
+      }
+    })();
+
     applyLight();
+    updateColorCode();
+    updateURL();
   </script>
 
 </body>
