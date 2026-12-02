@@ -671,7 +671,32 @@
     exportMessage.textContent = "このブラウザーでは動画保存に対応していません。";
   }
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  const baseYear = 2026;
+  const currentYear = new Date().getFullYear();
+  const hostname = window.location.hostname;
+  const footerElement = document.getElementById("footer-copy");
+  const yearDisplay = currentYear > baseYear ? `${baseYear} ~ ${currentYear}` : baseYear;
+  if (
+    hostname === "hamuzon.github.io" ||
+    hostname.endsWith(".hamuzon.github.io") ||
+    hostname === "hamuzon-jp.f5.si"
+  ) {
+    document.title = "ルーレット / Roulette @hamuzon";
+  } else if (hostname === "hamusata.f5.si" || hostname.endsWith(".hamusata.f5.si")) {
+    document.title = "ルーレット / Roulette @hamusata";
+  }
+
+  let copyrightContent = `&copy; ${yearDisplay} Roulette`;
+
+  if (hostname === "hamuzon.github.io") {
+    copyrightContent = `&copy; ${yearDisplay} <a href="https://hamuzon.github.io" target="_blank" rel="noopener noreferrer">@hamuzon</a> Roulette`;
+  } else if (hostname === "hamusata.f5.si" || hostname.endsWith(".hamusata.f5.si")) {
+    copyrightContent = `&copy; ${yearDisplay} <a href="https://hamusata.f5.si" target="_blank" rel="noopener noreferrer">@hamusata</a> Roulette`;
+  } else if (hostname === "hamuzon-jp.f5.si") {
+    copyrightContent = `&copy; ${yearDisplay} <a href="https://hamuzon-jp.f5.si" target="_blank" rel="noopener noreferrer">@hamuzon</a> Roulette`;
+  }
+
+  if (footerElement) footerElement.innerHTML = copyrightContent;
   rotor.style.transform = "rotate(0deg)";
   render();
 })();
