@@ -4,7 +4,6 @@ export async function onRequest(context) {
     const url = new URL(request.url);
     const hostname = url.hostname;
 
-    // 末尾スラッシュを削除
     if (url.pathname.endsWith('/') && url.pathname !== '/') {
         const cleanUrl = new URL(url);
         cleanUrl.pathname = cleanUrl.pathname.replace(/\/+$/, '');
@@ -1482,11 +1481,9 @@ export async function onRequest(context) {
             }
 
             if (d.utc_datetime) {
-                // 名前の通り UTC 基準（オフセット無しなら UTC として解釈）
                 return parseZonedDateTime(d.utc_datetime, 'UTC');
             }
 
-            // 数値パーツは文字列より曖昧さが無いので優先する
             if (
                 typeof d.year === 'number' &&
                 typeof d.month === 'number' &&
@@ -1510,8 +1507,6 @@ export async function onRequest(context) {
             }
 
             if (d.dateTime) {
-                // dateTime はオフセットを持たない「その土地の壁時計」なので、
-                // ブラウザのローカル時刻として解釈してはいけない
                 return parseZonedDateTime(d.dateTime, payloadZone(d));
             }
 
@@ -1634,7 +1629,6 @@ export async function onRequest(context) {
 
         let ts = wallAsUtc;
 
-        // 夏時間の切り替わり付近でも収束するように数回反復する
         for (let i = 0; i < 3; i++) {
             const zp = getTzPartsIn(zone, new Date(ts));
 
@@ -1665,7 +1659,6 @@ export async function onRequest(context) {
 
         if (!str) return null;
 
-        // オフセット付きならそのまま解釈できる
         if (OFFSET_SUFFIX.test(str)) {
             const offsetMs = Date.parse(str);
             return isNaN(offsetMs) ? null : offsetMs;
