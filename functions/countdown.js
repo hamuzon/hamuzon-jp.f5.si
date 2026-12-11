@@ -1,4 +1,3 @@
-
 export async function onRequest(context) {
     const { request } = context;
     const url = new URL(request.url);
@@ -56,6 +55,17 @@ export async function onRequest(context) {
         return Response.redirect(cleanUrl.toString(), 307);
     }
 
+    const themeParam = url.searchParams.get('theme');
+    const requestedTheme = (themeParam === 'dark' || themeParam === 'light')
+        ? themeParam
+        : null;
+
+    if (themeParam !== null && !requestedTheme) {
+        const cleanUrl = new URL(url);
+        cleanUrl.searchParams.delete('theme');
+        return Response.redirect(cleanUrl.toString(), 307);
+    }
+
     const currentYear = parseInt(
         new Intl.DateTimeFormat('en-US', {
             year: 'numeric',
@@ -82,6 +92,10 @@ export async function onRequest(context) {
         tzCurrent: `現在: ${tz}`,
         settingsTitle: '設定',
         langLabel: '言語を選択',
+        themeLabel: 'テーマを選択',
+        themeAuto: '自動（システム設定）',
+        themeLight: 'ライト',
+        themeDark: 'ダーク',
         nowSep: { y: '年 / ', m: '月 / ', d: '日' }
     } : {
         htmlLang: 'en',
@@ -97,6 +111,10 @@ export async function onRequest(context) {
         tzCurrent: `Current: ${tz}`,
         settingsTitle: 'Settings',
         langLabel: 'Select Language',
+        themeLabel: 'Select Theme',
+        themeAuto: 'Auto (System)',
+        themeLight: 'Light',
+        themeDark: 'Dark',
         nowSep: { y: '/', m: '/', d: '' }
     };
 
@@ -111,7 +129,7 @@ export async function onRequest(context) {
     }
 
     const html = `<!DOCTYPE html>
-<html lang="${t.htmlLang}">
+<html lang="${t.htmlLang}"${requestedTheme ? ` class="${requestedTheme}"` : ''}>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -125,9 +143,12 @@ export async function onRequest(context) {
 <meta name="twitter:card" content="summary">
 
 <script>
-    const theme = window.matchMedia &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark' : 'light';
+    const themeParam = new URLSearchParams(location.search).get('theme');
+    const theme = (themeParam === 'dark' || themeParam === 'light')
+        ? themeParam
+        : (window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark' : 'light');
 
     document.documentElement.className = theme;
 </script>
@@ -672,6 +693,25 @@ export async function onRequest(context) {
         </option>
         <option value="en" ${!isJa ? 'selected' : ''}>
             English
+        </option>
+    </select>
+
+    <hr class="panelDivider">
+
+    <label for="themeSelect" class="panelLabel">
+        <i class="material-icons panelIcon">brightness_6</i>
+        ${t.themeLabel}
+    </label>
+
+    <select id="themeSelect">
+        <option value="auto" ${!requestedTheme ? 'selected' : ''}>
+            ${t.themeAuto}
+        </option>
+        <option value="light" ${requestedTheme === 'light' ? 'selected' : ''}>
+            ${t.themeLight}
+        </option>
+        <option value="dark" ${requestedTheme === 'dark' ? 'selected' : ''}>
+            ${t.themeDark}
         </option>
     </select>
 
@@ -1413,30 +1453,70 @@ export async function onRequest(context) {
         }
     });
 
+    if (themeParam !== 'dark' && themeParam !== 'light' && window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            document.documentElement.className = e.matches ? 'dark' : 'light';
+        });
+    }
+
+    function buildUpdatedUrl(mutate) {
+        const u = new URL(location.href);
+        mutate(u.searchParams);
+
+        const tzVal = u.searchParams.get('tz');
+        const langVal = u.searchParams.get('lang');
+        const themeVal = u.searchParams.get('theme');
+        const others = [];
+
+        for (const [k, v] of u.searchParams.entries()) {
+            if (k !== 'tz' && k !== 'lang' && k !== 'theme') {
+                others.push([k, v]);
+            }
+        }
+
+        for (const k of [...u.searchParams.keys()]) {
+            u.searchParams.delete(k);
+        }
+
+        if (tzVal !== null) u.searchParams.append('tz', tzVal);
+        if (langVal !== null) u.searchParams.append('lang', langVal);
+        for (const [k, v] of others) u.searchParams.append(k, v);
+        if (themeVal !== null) u.searchParams.append('theme', themeVal);
+
+        return u.toString();
+    }
+
     document.getElementById('tzSelect')
         .addEventListener('change', function() {
-            const u = new URL(location.href);
-
-            if (this.value === browserTz) {
-                u.searchParams.delete('tz');
-            } else {
-                u.searchParams.set('tz', this.value);
-            }
-
-            location.href = u.toString();
+            location.href = buildUpdatedUrl(params => {
+                if (this.value === browserTz) {
+                    params.delete('tz');
+                } else {
+                    params.set('tz', this.value);
+                }
+            });
         });
 
     document.getElementById('langSelect')
         .addEventListener('change', function() {
-            const u = new URL(location.href);
+            location.href = buildUpdatedUrl(params => {
+                if (this.value === 'ja') {
+                    params.delete('lang');
+                } else {
+                    params.set('lang', this.value);
+                }
+            });
+        });
 
-            if (this.value === 'ja') {
-                u.searchParams.delete('lang');
-            } else {
-                u.searchParams.set('lang', this.value);
-            }
-
-            location.href = u.toString();
+    document.getElementById('themeSelect')
+        .addEventListener('change', function() {
+            location.href = buildUpdatedUrl(params => {
+                if (this.value === 'dark' || this.value === 'light') {
+                    params.set('theme', this.value);
+                } else {
+                    params.delete('theme');
+                }
+            });
         });
 
     async function syncTime() {
