@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>CoC ダイス | クトゥルフ神話TRPG 1D100判定</title>
+
+    <meta name="description" content="クトゥルフ神話TRPG（6版・7版）向けの1D100判定ツール。技能値、ボーナス／ペナルティ・ダイス、クリティカル・エクストリーム・ハード・ファンブル判定、1D6などのダイスロールに対応しています。">
+    <meta name="keywords" content="クトゥルフ神話TRPG,CoC,ダイス,1D100,ボーナスダイス,ペナルティダイス,TRPG">
+    <meta name="author" content="hamusata">
+    <meta name="robots" content="index,follow">
+
+    <link rel="canonical" href="https://hamuzon-jp.f5.si/dice/coc/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CoC ダイス | クトゥルフ神話TRPG 1D100判定">
+    <meta property="og:description" content="技能値とボーナス／ペナルティ・ダイスを選ぶだけ。6版・7版の成功段階に対応した1D100判定と、自由なダイス式のロールができます。">
+    <meta property="og:locale" content="ja_JP">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <button id="soundToggle" class="sound-toggle" type="button" aria-pressed="true">🔊 音 ON</button>
+
+    <svg class="bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+            <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#fff7dd" stop-opacity="0.85"/>
+                <stop offset="1" stop-color="#fff7dd" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="tentacle" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#b06a2a" stop-opacity="0"/>
+                <stop offset="1" stop-color="#b06a2a" stop-opacity="0.2"/>
+            </linearGradient>
+            <pattern id="speckle" width="220" height="220" patternUnits="userSpaceOnUse">
+                <circle cx="26" cy="38" r="2" fill="#b06a2a" opacity="0.14"/>
+                <circle cx="132" cy="86" r="1.3" fill="#b06a2a" opacity="0.12"/>
+                <circle cx="186" cy="34" r="1" fill="#b06a2a" opacity="0.16"/>
+                <circle cx="72" cy="168" r="1.6" fill="#b06a2a" opacity="0.1"/>
+                <circle cx="158" cy="196" r="1.1" fill="#b06a2a" opacity="0.14"/>
+                <path d="M196 118 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4 z" fill="#b06a2a" opacity="0.1"/>
+                <path d="M44 96 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" fill="#b06a2a" opacity="0.09"/>
+            </pattern>
+        </defs>
+
+        <rect width="1600" height="1000" fill="url(#speckle)"/>
+        <ellipse cx="1260" cy="150" rx="500" ry="380" fill="url(#warmGlow)" opacity="0.6"/>
+        <ellipse cx="210" cy="820" rx="460" ry="340" fill="url(#warmGlow)" opacity="0.4"/>
+
+        <g fill="none" stroke="#a85f1c" opacity="0.075">
+            <g transform="translate(1270 220) rotate(-10)">
+                <path d="M0 -270 L64 -83 L261 -83 L103 32 L160 219 L0 103 L-160 219 L-103 32 L-261 -83 L-64 -83 Z" stroke-width="2.4"/>
+                <path d="M0 -128 C 37 -78 37 -24 0 20 C -37 -24 -37 -78 0 -128 Z" stroke-width="2"/>
+                <circle r="322" stroke-width="1.4" stroke-dasharray="3 16"/>
+                <circle r="352" stroke-width="1" opacity="0.7"/>
+            </g>
+            <g transform="translate(190 760)">
+                <circle r="210" stroke-width="1.4" stroke-dasharray="2 12"/>
+                <circle r="245" stroke-width="1"/>
+                <path d="M-170 90 A 190 190 0 0 1 160 -80" stroke-width="1.6"/>
+            </g>
+        </g>
+
+        <g fill="none" stroke="url(#tentacle)" stroke-linecap="round">
+            <path d="M-140 960 C 160 800 300 1080 600 910 C 860 765 1040 1010 1280 850 C 1460 730 1580 820 1740 700" stroke-width="90"/>
+            <path d="M-120 1080 C 250 930 440 1180 780 1000 C 1080 845 1280 1120 1620 930" stroke-width="130"/>
+            <path d="M-80 870 C 220 785 340 950 610 865 C 900 770 1080 930 1370 820" stroke-width="26" opacity="0.55"/>
+        </g>
+    </svg>
+
+    <main>
+        <header class="hero">
+            <p class="eyebrow">CALL OF CTHULHU</p>
+            <h1>クトゥルフ神話TRPG<span>ダイス</span></h1>
+        </header>
+
+        <div class="grid">
+            <section class="panel" aria-labelledby="check-title">
+                <div class="panel-head">
+                    <h2 id="check-title">技能判定</h2>
+                    <span class="tag">1D100</span>
+                    <button id="clearCheck" class="ghost card-clear" type="button">クリア</button>
+                </div>
+
+                <fieldset class="edition">
+                    <legend>ルール</legend>
+                    <div class="segmented">
+                        <label>
+                            <input type="radio" name="edition" value="7" checked>
+                            <span>7版</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="edition" value="6">
+                            <span>6版</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <label class="field" for="skill">技能値</label>
+                <input type="number" id="skill" value="50" min="1" max="100" inputmode="numeric" autocomplete="off">
+
+                <fieldset class="modifier" id="modifierFieldset">
+                    <legend>ボーナス／ペナルティ・ダイス</legend>
+                    <div class="modifier-grid">
+                        <label>
+                            <input type="radio" name="modifier" value="-2">
+                            <span>ペナルティ×2</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="modifier" value="-1">
+                            <span>ペナルティ×1</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="modifier" value="0" checked>
+                            <span>なし</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="modifier" value="1">
+                            <span>ボーナス×1</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="modifier" value="2">
+                            <span>ボーナス×2</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <p class="note" id="editionNote">7版: 01がクリティカル。技能値50以下なら96〜100、51以上なら00がファンブルです。</p>
+
+                <button id="checkBtn" class="primary" type="button">判定する</button>
+
+                <div class="result" id="checkResult" aria-live="polite">
+                    <p class="placeholder">技能値を入れて「判定する」を押してください。</p>
+                </div>
+
+                <div class="copy-row">
+                    <button id="copyCheck" class="ghost" type="button" hidden>結果をコピー</button>
+                </div>
+            </section>
+
+            <section class="panel" aria-labelledby="expr-title">
+                <div class="panel-head">
+                    <h2 id="expr-title">ダイス</h2>
+                    <span class="tag">自由入力</span>
+                    <button id="clearExpr" class="ghost card-clear" type="button">クリア</button>
+                </div>
+
+                <label class="field" for="expression">ダイス式</label>
+                <input type="text" id="expression" value="1D6" placeholder="例: 1D6+1D4+2" autocomplete="off" spellcheck="false">
+
+                <div class="quick" id="quickDice">
+                    <button type="button" data-dice="1D100">1D100</button>
+                    <button type="button" data-dice="1D10">1D10</button>
+                    <button type="button" data-dice="3D6">3D6</button>
+                    <button type="button" data-dice="2D6">2D6</button>
+                    <button type="button" data-dice="1D6">1D6</button>
+                    <button type="button" data-dice="1D4">1D4</button>
+                    <button type="button" data-dice="2D3">2D3</button>
+                    <button type="button" data-dice="1D3">1D3</button>
+                    <button type="button" data-dice="1D8">1D8</button>
+                    <button type="button" data-dice="1D20">1D20</button>
+                </div>
+
+                <p class="note">1D6+1D4+2、2D6-1、D8 など。ダイスは合計100個まで。</p>
+
+                <button id="rollExprBtn" class="primary" type="button">振る</button>
+
+                <div class="result" id="exprResult" aria-live="polite">
+                    <p class="placeholder">ダイス式を入れて「振る」を押してください。</p>
+                </div>
+
+                <div class="copy-row">
+                    <button id="copyExpr" class="ghost" type="button" hidden>結果をコピー</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="panel log" aria-labelledby="log-title">
+            <div class="log-head">
+                <h2 id="log-title">ダイスログ</h2>
+                <div class="log-actions">
+                    <button id="saveTxt" class="ghost" type="button" disabled>TXT保存</button>
+                    <button id="saveJson" class="ghost" type="button" disabled>JSON保存</button>
+                    <button id="clearLog" class="ghost" type="button">クリア</button>
+                </div>
+            </div>
+            <ol id="logList">
+                <li class="empty">まだ振っていません。</li>
+            </ol>
+        </section>
+
+        <footer>
+            <p class="disclaimer">サイト作者は,「クトゥルフ神話TRPG」のことをよく知りません。このサイトは,AI Codeですね。</p>
+            <p>&copy; <span id="year">2026</span> サイコロアプリ / dice app</p>
+        </footer>
+    </main>
+
+    <script src="dice.js"></script>
+    <script src="sound.js"></script>
+    <script src="log.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
