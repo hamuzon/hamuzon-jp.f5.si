@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>オセロ / Othello | @hamusata</title>
+  <meta name="description" content="ブラウザで遊べるオセロ（リバーシ）。CPUと対戦でき、色・先手後手・強さを選べます。 / A browser Othello (Reversi) game you can play against a CPU." />
+  <meta name="keywords" content="オセロ,Othello,リバーシ,Reversi,ボードゲーム,Board Game,ブラウザゲーム,Browser Game,hamusata" />
+  <meta name="author" content="hamusata" />
+  <meta name="robots" content="index, follow" />
+  <meta http-equiv="content-language" content="ja, en" />
+  <link rel="canonical" href="https://hamuzon.github.io/othello/" />
+  <meta name="theme-color" content="#147a4b" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="alternate icon" href="favicon.png" type="image/png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Othello" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" content="オセロ / Othello | @hamusata" />
+  <meta property="og:description" content="ブラウザで遊べるオセロ（リバーシ）。CPUと対戦でき、色・先手後手・強さを選べます。 / A browser Othello (Reversi) game you can play against a CPU." />
+  <meta property="og:url" content="https://hamuzon.github.io/othello/" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="オセロ / Othello | @hamusata" />
+  <meta name="twitter:description" content="ブラウザで遊べるオセロ（リバーシ）。CPUと対戦できます。 / A browser Othello (Reversi) game you can play against a CPU." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+</head>
+<body>
+<main class="wrap">
+  <div class="layout">
+    <section aria-label="対局">
+      <div class="score">
+        <div class="player" id="cardUser">
+          <div class="disc-mini black" id="discUser" aria-hidden="true"></div>
+          <div>
+            <div class="who" id="nameUser">ユーザー</div>
+            <div class="meta" id="metaUser">黒・先手</div>
+          </div>
+          <div class="num" id="countUser">2</div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="player" id="cardCpu">
+          <div class="disc-mini white" id="discCpu" aria-hidden="true"></div>
+          <div>
+            <div class="who" id="nameCpu">CPU</div>
+            <div class="meta" id="metaCpu">白・後手</div>
+          </div>
+          <div class="num" id="countCpu">2</div>
+        </div>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+
+      <div class="board-frame">
+        <div class="coords" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+        <div class="board" id="board" role="grid" aria-label="オセロ盤"></div>
+      </div>
+
+      <div class="result" id="result">
+        <p class="big" id="resultTitle"></p>
+        <p class="sub" id="resultSub"></p>
+        <button class="again" id="againBtn" type="button">もう一局</button>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="対局設定">
+      <h2>対局設定</h2>
+      <p class="note">対戦モードや色・先手後手・CPUの強さを選んで「この設定で対局開始」を押すと、新しい対局が始まります。オプションは対局中でも切り替えられます。</p>
+
+      <div class="field">
+        <label id="lblMode">対戦モード</label>
+        <div class="seg" role="group" aria-labelledby="lblMode" id="segMode">
+          <button type="button" data-value="cpu" aria-pressed="true">CPUと対戦</button>
+          <button type="button" data-value="human" aria-pressed="false">ユーザー同士</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="lblColor">ユーザーの色</label>
+        <div class="seg" role="group" aria-labelledby="lblColor" id="segColor">
+          <button type="button" data-value="black" aria-pressed="true"><span class="sw black"></span>黒</button>
+          <button type="button" data-value="white" aria-pressed="false"><span class="sw white"></span>白</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="lblFirst">先手</label>
+        <div class="seg" role="group" aria-labelledby="lblFirst" id="segFirst">
+          <button type="button" data-value="user" aria-pressed="true">ユーザー</button>
+          <button type="button" data-value="cpu" aria-pressed="false">CPU</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="lblLevel">CPUの強さ</label>
+        <div class="seg" role="group" aria-labelledby="lblLevel" id="segLevel">
+          <button type="button" data-value="easy" aria-pressed="false">かんたん</button>
+          <button type="button" data-value="normal" aria-pressed="true">ふつう</button>
+          <button type="button" data-value="hard" aria-pressed="false">つよい</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="lblOpts">オプション</label>
+        <div class="opts" role="group" aria-labelledby="lblOpts">
+          <button class="opt-btn" id="optCpuBtn" type="button" aria-pressed="false">
+            <span class="opt-name">CPUが置ける場所を光らせる</span>
+            <span class="opt-state">OFF</span>
+          </button>
+          <button class="opt-btn" id="optRecBtn" type="button" aria-pressed="false">
+            <span class="opt-text">
+              <span class="opt-name">おすすめの場所を光らせる</span>
+              <span class="opt-note">※ 絶対に勝てる可能性はありません</span>
+            </span>
+            <span class="opt-state">OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="start-btn" id="startBtn" type="button">この設定で対局開始</button>
+      <div class="row-btns">
+        <button class="ghost-btn" id="undoBtn" type="button">1手戻す</button>
+        <button class="ghost-btn" id="hintBtn" type="button" aria-pressed="true">置ける場所：表示</button>
+      </div>
+
+      <div class="history">
+        <h3>棋譜</h3>
+        <div class="moves" id="moves"><span class="empty">まだ手がありません</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer" id="footer-copy"></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+<script src="offline-register.js" defer></script>
+</body>
+</html>

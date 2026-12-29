@@ -1,0 +1,27 @@
+{
+  "name": "オセロ / Othello",
+  "short_name": "オセロ",
+  "description": "ブラウザで遊べるオセロ（リバーシ）。CPUと対戦でき、色・先手後手・強さを選べます。 / A browser Othello (Reversi) game you can play against a CPU.",
+  "lang": "ja",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a7f4f",
+  "theme_color": "#147a4b",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "790x790",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.ico",
+      "sizes": "128x128",
+      "type": "image/x-icon"
+    }
+  ]
+}
