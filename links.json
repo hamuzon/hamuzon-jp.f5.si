@@ -44,5 +44,6 @@
   {"title":"⏱️ 時間・何%一覧 / Time Progress | - Time tools","url":"https://time-tools.hamuzon-jp.f5.si/progress"},
   {"title":"📅 今年は残り何%? / Year Progress | - Time tools","url":"https://time-tools.hamuzon-jp.f5.si/year-progress"},
   {"title":"🎍 新年までのカウントダウン / New Year Countdown 🌅","url":"/countdown"},
-  {"title":"🎰 ルーレット / Roulette ⚂","url":"/roulette/"}
+  {"title":"🎰 ルーレット / Roulette ⚂","url":"/roulette/"},
+  {"title":"🎮 オセロ / Othello","url":"/othello/"}
 ]
