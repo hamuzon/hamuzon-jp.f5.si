@@ -279,7 +279,7 @@
     return st;
   }
 
-  var sMobW = [30, 20, 10, 2];
+  var sMobW = [34, 23, 11, 2];
   function sEvalPos(b, color, empty) {
     // 合法手生成をせずに手数だけ数える（評価の高速化）
     var myMob = sCountMoves(b, color), opMob = sCountMoves(b, -color);
@@ -401,7 +401,7 @@
     var root = sGenMoves(b, color);
     if (!root.length) return null;
     if (root.length === 1) return root[0];
-    sMobW = isFirst === false ? [36, 24, 12, 2] : [30, 20, 10, 2];
+    sMobW = isFirst === false ? [36, 24, 12, 2] : [34, 23, 11, 2];
 
     sTT.clear();
     sNodes = 0; sAborted = false;
