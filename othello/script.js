@@ -45,6 +45,14 @@
   function coord(idx) { return "ABCDEFGH"[idx % 8] + (Math.floor(idx / 8) + 1); }
   function colorName(c) { return c === BLACK ? "黒" : "白"; }
   function other(c) { return -c; }
+  function rand() {
+    if (typeof crypto !== "undefined" && crypto && typeof crypto.getRandomValues === "function") {
+      var a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      return a[0] / 4294967296;
+    }
+    return Math.random();
+  }
 
   function flipsFor(board, idx, color) {
     if (board[idx] !== EMPTY) return null;
@@ -147,10 +155,10 @@
 
     if (level === "easy") {
 
-      if (Math.random() < 0.45) return moves[Math.floor(Math.random() * moves.length)];
+      if (rand() < 0.45) return moves[Math.floor(rand() * moves.length)];
       var scored = moves.map(function (m) {
-        var s = m.flips.length + Math.random() * 4;
-        if (CORNERS.indexOf(m.idx) >= 0 && Math.random() < 0.7) s -= 30;
+        var s = m.flips.length + rand() * 4;
+        if (CORNERS.indexOf(m.idx) >= 0 && rand() < 0.7) s -= 30;
         return { m: m, s: s };
       }).sort(function (a, b) { return b.s - a.s; });
       return scored[0].m;
@@ -164,11 +172,11 @@
     moves.sort(function (a, b) { return W[b.idx] - W[a.idx]; });
     for (var i = 0; i < moves.length; i++) {
       var val = search(applyMove(board, moves[i], color), -color, depth - 1, -Infinity, Infinity, color);
-      if (level === "normal") val += Math.random() * 14;
+      if (level === "normal") val += rand() * 14;
       if (val > best + 0.001) { best = val; bestMoves = [moves[i]]; }
       else if (Math.abs(val - best) <= 0.001) bestMoves.push(moves[i]);
     }
-    return bestMoves[Math.floor(Math.random() * bestMoves.length)];
+    return bestMoves[Math.floor(rand() * bestMoves.length)];
   }
 
   // ===== おすすめ手用の強めのエンジン（反復深化＋置換表＋評価改善） =====
@@ -521,11 +529,22 @@
     if (whoOf(game.turn) !== "cpu") return;
     game.busy = true;
     render();
+    var flipMs = 0;
+    if (game.last >= 0 && game.lastFlips.length) {
+      var lr = Math.floor(game.last / 8), lc = game.last % 8;
+      for (var k = 0; k < game.lastFlips.length; k++) {
+        var j = game.lastFlips[k];
+        var d = Math.max(Math.abs(Math.floor(j / 8) - lr), Math.abs((j % 8) - lc));
+        if (d * 70 + 420 > flipMs) flipMs = d * 70 + 420;
+      }
+    }
+    var wait = flipMs + 380 + rand() * 260;
+    if (wait < 650) wait = 650;
     cpuTimer = setTimeout(function () {
       var move = cpuChoose(game.board, game.turn, game.level);
       game.busy = false;
       if (move) doMove(move, game.turn);
-    }, 550 + Math.random() * 450);
+    }, wait);
   }
 
   function onCell(idx) {
