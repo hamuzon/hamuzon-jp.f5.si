@@ -1,7 +1,7 @@
 (function (global) {
     "use strict";
 
-    const MAX_DICE = 1000;
+    const MAX_DICE = 10000;
     const MAX_SIDES = 1000;
     const MIN_SIDES = 2;
 
