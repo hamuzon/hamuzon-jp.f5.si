@@ -14,19 +14,19 @@
             throw new Error("乱数の範囲が不正です。");
         }
 
-        if (!global.crypto || typeof global.crypto.getRandomValues !== "function") {
-            throw new Error("安全な乱数を使えません。");
+        if (global.crypto && typeof global.crypto.getRandomValues === "function") {
+            const range = 0x100000000;
+            const limit = range - (range % maxExclusive);
+            const buffer = new Uint32Array(1);
+            let n;
+            do {
+                global.crypto.getRandomValues(buffer);
+                n = buffer[0];
+            } while (n >= limit);
+            return n % maxExclusive;
         }
 
-        const range = 0x100000000;
-        const limit = range - (range % maxExclusive);
-        const buffer = new Uint32Array(1);
-        let n;
-        do {
-            global.crypto.getRandomValues(buffer);
-            n = buffer[0];
-        } while (n >= limit);
-        return n % maxExclusive;
+        return Math.floor(Math.random() * maxExclusive);
     }
 
     function rollDie(sides) {
