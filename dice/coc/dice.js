@@ -1,7 +1,7 @@
 (function (global) {
     "use strict";
 
-    const MAX_DICE = 100;
+    const MAX_DICE = 1000;
     const MAX_SIDES = 1000;
     const MIN_SIDES = 2;
 
@@ -51,7 +51,7 @@
     }
 
     function judge7th(value, skill) {
-        const s = clamp(Math.trunc(Number(skill) || 0), 1, 100);
+        const s = clamp(Math.trunc(Number(skill) || 0), 1, 1000);
         const extreme = Math.floor(s / 5);
         const hard = Math.floor(s / 2);
         const fumbleFloor = s <= 50 ? 96 : 100;
@@ -75,7 +75,7 @@
     }
 
     function judge6th(value, skill) {
-        const s = clamp(Math.trunc(Number(skill) || 0), 1, 100);
+        const s = clamp(Math.trunc(Number(skill) || 0), 1, 1000);
 
         if (value <= 5) {
             return { rank: "critical", label: "クリティカル", success: true };
@@ -94,7 +94,7 @@
     }
 
     function thresholds(skill, edition) {
-        const s = clamp(Math.trunc(Number(skill) || 0), 1, 100);
+        const s = clamp(Math.trunc(Number(skill) || 0), 1, 1000);
         if (edition === "6") {
             return { skill: s };
         }
