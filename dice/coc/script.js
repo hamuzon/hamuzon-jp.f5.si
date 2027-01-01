@@ -48,7 +48,7 @@
 
     function readSkill() {
         const raw = Number(skillInput.value);
-        const skill = Number.isFinite(raw) && raw !== 0 ? Dice.clamp(Math.trunc(raw), 1, 100) : 50;
+        const skill = Number.isFinite(raw) && raw !== 0 ? Dice.clamp(Math.trunc(raw), 1, 1000) : 50;
         skillInput.value = skill;
         return skill;
     }
